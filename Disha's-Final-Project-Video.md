@@ -25,6 +25,6 @@ The most important topics I learned from this project were:
 * With the i2cdetect command not showing an i2c device connected to the i2c bus issue, I learned how to change i2c bus baud rates and how clock stretching impacts baud rate on Buildroot Raspberry Pi.
 * Working with Buildroot, I learned that if we change anything in make menuconfig toolchain, to see the changes applied we need to perform make clean and make again. However, turning on the compiler caching helps in these scenarios. 
 * For any task, it is always better to develop and check code in smaller units before moving towards integrated modules. 
-* From starting writing the code with all the error message printing with the corresponding error numbers helps.
-* It is always a good idea to separate out hardware connection issues from the software units. To segregate these two issues during my final project implementation I did use full-fledge Raspbian Linux image to first check my hardware connections.
-* I also learned that looking carefully at Buildroot builds messages is helpfull. Specifically when the Buildroot package makefiles are getting executed. Looking at your compilation flags are properly applied or not really helps. 
+* Writing the code with all the error message printing with the corresponding error numbers saves troubleshooting time.
+* It is always a good idea to separate out hardware connection issues from the software units. To segregate these two issues during my final project implementation I did use a full-fledge Raspbian Linux image to first check my hardware connections.
+* I also learned that looking carefully at Buildroot builds messages is helpful. Specifically when the Buildroot package makefiles are getting executed. Looking at your compilation flags are properly applied or not really helps. 
