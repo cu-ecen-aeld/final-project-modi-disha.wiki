@@ -2,7 +2,7 @@
 This page provides an overview of Disha's contribution to the AESD Final Project
 
 # Video Outline
-Find the AESD Final Project Demo video here. 
+Find the AESD Final Project Demo video [here.](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/Disha_AESD_Demo.mp4)
 
 The video demonstrates:
 
