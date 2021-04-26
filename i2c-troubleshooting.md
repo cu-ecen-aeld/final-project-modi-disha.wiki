@@ -1,6 +1,11 @@
 First to enable i2c bus on Raspberry Pi flashed with Buildroot Linux image follow the steps mentioned [here.](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints)
 
-* First, confirm the i2c-dev module running on Raspberry Pi using **$lsmod** command.
+* First, confirm the i2c_dev module running on Raspberry Pi using **$lsmod** command.
 * Second, figure out which i2c bus device number using **$ls** command from /dev folder. Depending on which i2c bus you are using the devices will show i2c-x drivers. Here x can be 0, 1, or 2. 
-* Third, use $i2cdetect command. To use the i2cdetect command we should have installed i2ctools from buildroot make menuconfig option. Depending on your i2c bus number give command **$i2cdetect -y x**. This should show i2c device to the Raspberry Pi.
-![i2cdetect -y x command.](file:///C:/Users/disha/OneDrive/Desktop/AESD_PROJECT/i2cdetectwiki1.jpeg)
+* Third, use $i2cdetect command. To use the i2cdetect command we should have installed i2ctools from Buildroot make menuconfig option. **i2cdetect** will display a grid of numbers with the addresses of any I²C devices shown within the grid. Depending on your i2c bus number give command **$i2cdetect -y x**. This should show an i2c device connected to the Raspberry Pi. As an example, the following picture shows one i2c device connected.
+![i2cdetect -y x command.](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/i2cdetectwiki1.jpeg)
+* In case you have proper hardware connections and you also have i2c drivers running on Raspberry Pi. However, if your i2cdetect command does not show any device connected as shown in the picture, it is most likely that your sensor and Raspberry Pi i2c bus have baud rate mismatch. 
+![](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/i2cwiki2.jpg)
+* There are two ways we can change the i2c bus baud rate in build root. The I²C bus supports several bus speeds, typically 100KHz, 400KHz, 1MHz, 3.4MHz, and 5.0MHz. Depending on the model of the Raspberry Pi, it has a corresponding maximum speed it can support. Another point to note is if you have a sensor with a clock stretching enabled, you need to slow down the rate of an i2c bus. In this scenario, we can set the i2c baud rate as 9600 or 10000.
+* We can set the bus speed by editing "rpi-firmware/config.txt". Change the file at /output/images/rpi-firmware/config.txt to include **dtparam=i2c_arm=on, dtparam=i2c_baudrate=xxxxxxx** (Here, xxxxxxx can be 10000 or any other supported baudrate.)
+* Alternatively, a clock speed of an i2c bus can be updated via **make linux-menuconfig** steps as well. From buildroot folder we can give command linux men
