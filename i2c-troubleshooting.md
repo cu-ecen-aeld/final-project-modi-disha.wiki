@@ -10,3 +10,8 @@ First to enable i2c bus on Raspberry Pi flashed with Buildroot Linux image follo
 * There are two ways we can change the i2c bus baud rate in build root. The I²C bus supports several bus speeds, typically 100KHz, 400KHz, 1MHz, 3.4MHz, and 5.0MHz. Depending on the model of the Raspberry Pi, it has a corresponding maximum speed it can support. Another point to note is if you have a sensor with a clock stretching enabled, you need to slow down the rate of an i2c bus. In this scenario, we can set the i2c baud rate as 9600 or 10000.
 * We can set the bus speed by editing "rpi-firmware/config.txt". Change the file at /output/images/rpi-firmware/config.txt to include **dtparam=i2c_arm=on, dtparam=i2c_baudrate=xxxxxxx** (Here, xxxxxxx can be 10000 or any other supported baudrate.)
 * Alternatively, a clock speed of an i2c bus can be updated via **make linux-menuconfig** steps as well. From buildroot folder, we can give the command make linux-menuconfig and then from "Device Drivers -> I2C support -> I2C Hardware Bus support -> BCM2708 I2C baudrate" section we can update the baud rate of the i2c bus. 
+
+** References I have followed for this content are as following.
+1. https://www.abelectronics.co.uk/kb/article/1/i2c-part-2---enabling-i-c-on-the-raspberry-pi
+2. https://stackoverflow.com/questions/30325351/ioerror-errno-5-input-output-error-while-using-smbus-for-analog-reading-thr
+3. https://stackoverflow.com/questions/62757687/raspberry-pi-4-i2c-bus-not-working-correctly
