@@ -1,4 +1,4 @@
-First to enable i2c bus on Raspberry Pi flashed with Buildroot Linux image follow the steps mentioned [here.](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints)
+To enable i2c bus on Raspberry Pi flashed with Buildroot Linux image follow the steps mentioned [here.](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints)
 
 * First, confirm the i2c_dev module running on Raspberry Pi using **$lsmod** command. 
 ![lsmod command](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/lsmod_wiki.jpg)
