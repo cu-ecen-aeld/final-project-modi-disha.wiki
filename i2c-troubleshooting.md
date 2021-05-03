@@ -2,13 +2,13 @@ To enable i2c bus on Raspberry Pi flashed with Buildroot Linux image, first of a
 
 * First, confirm the i2c_dev module running on Raspberry Pi using **$lsmod** command. 
 
-![lsmod command](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/lsmod_wiki.jpg)
+  ![lsmod command](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/lsmod_wiki.jpg)
 * Second, figure out which i2c bus device number using **$ls** command from /dev folder. Depending on which i2c bus you are using the devices will show i2c-x drivers. Here x can be 0, 1, or 2. 
 
-![ls /dev command](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/ls_dev_wiki.jpg)
+  ![ls /dev command](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/ls_dev_wiki.jpg)
 * Third, use $i2cdetect command. To use the i2cdetect command we should have installed i2ctools from Buildroot make menuconfig option. **i2cdetect** will display a grid of numbers with the addresses of any I²C devices shown within the grid. Depending on your i2c bus number give command **$i2cdetect -y x**. This should show an i2c device connected to the Raspberry Pi. As an example, the following picture shows one i2c device connected.
 
-![i2cdetect -y x command.](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/i2cdetect_wiki.jpg)
+  ![i2cdetect -y x command.](https://github.com/cu-ecen-5013/final-project-modi-disha/blob/main/i2cdetect_wiki.jpg)
 * In case if i2cdetect for all the i2c bus present on Raspberry Pi does not show any hardware connected, then you can assume there should be one of the two issues. Either you have the wrong hardware connections or it's the issue from the i2c firmware side. I2C device works majorly with 4 hardware pin connections: VCC, GND, SDA, SCL. However, depending on an i2c device you may need a few more connections, check your device datasheet carefully. Check these pins of your i2c device connections against your Raspberry Pi model pin diagram. To segregate whether it is Raspberry Pi and I2C sensor connection or it is the firmware issue, you can flash a full-fledge Raspbian Linux image (e.g; https://downloads.raspberrypi.org/raspbian/images/raspbian-2017-07-05/) on your Raspberry Pi. Enable the i2c interface and run the i2cdetect command. If this shows the device connected, then now this makes it clear that there is some issue with the firmware. 
 
 * In case you have proper hardware connections and you also have i2c drivers running on Raspberry Pi. However, if your i2cdetect command does not show any device connected as shown in the picture, it is most likely that your sensor and Raspberry Pi i2c bus have a baud rate mismatch. 
